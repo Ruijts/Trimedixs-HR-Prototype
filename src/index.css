@@ -21,4 +21,82 @@ h2 { font-size: 1.15rem; margin-top: 0; }
 .eyebrow { color: #b51f32; font-weight: 700; }
 .next-step { margin: 2rem 0; padding: 1.25rem; background: #edf2f7; border-radius: .5rem; }
 .next-step p { margin-bottom: 0; }
-.footnote { font-size: .9rem; color: #526277; }
+.footnote { font-size: .9rem; color: #526277; margin-top: 2rem; }
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.field {
+  display: grid;
+  gap: .35rem;
+}
+.field label {
+  font-weight: 600;
+  font-size: .95rem;
+}
+.field input {
+  width: 100%;
+  padding: .7rem .85rem;
+  font: inherit;
+  color: inherit;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+}
+.field input:focus {
+  outline: 2px solid #b51f32;
+  outline-offset: 1px;
+  background: #ffffff;
+}
+
+.actions {
+  margin-top: 1.5rem;
+}
+.btn-primary,
+.btn-secondary {
+  padding: .75rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: .5rem;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #b51f32;
+  color: #ffffff;
+  justify-self: start;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #981828;
+}
+.btn-secondary {
+  background: #edf2f7;
+  color: #243449;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.alert {
+  padding: .85rem 1rem;
+  border-radius: .5rem;
+  margin: 1.25rem 0 0;
+  font-size: .95rem;
+}
+.alert-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.alert-info {
+  background: #edf2f7;
+  color: #243449;
+  border: 1px solid #cbd5e1;
+}
