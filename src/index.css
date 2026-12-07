@@ -100,3 +100,48 @@ h2 { font-size: 1.15rem; margin-top: 0; }
   color: #243449;
   border: 1px solid #cbd5e1;
 }
+
+main.dashboard {
+  max-width: 52rem;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.dashboard-header .eyebrow {
+  margin-top: 0;
+}
+
+.welcome-email {
+  margin: 0;
+}
+
+.tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.tile {
+  padding: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: .28rem solid #b51f32;
+  border-radius: .65rem;
+}
+
+.tile h2 {
+  margin: 0 0 .35rem;
+}
+
+.tile-status {
+  margin: 0;
+  color: #526277;
+  font-size: .95rem;
+}

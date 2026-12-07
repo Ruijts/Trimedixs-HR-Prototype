@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { getSupabase } from './lib/supabase';
 
+const DASHBOARD_TEGELS = [
+  { titel: 'Verlof', status: 'volgt' },
+  { titel: 'Verzuim', status: 'volgt' },
+  { titel: 'Declaraties', status: 'volgt' },
+  { titel: "Collega's", status: 'volgt' },
+];
+
 function vertaalAuthFout(error) {
   const code = error?.code ?? '';
   const message = (error?.message ?? '').toLowerCase();
@@ -150,13 +157,19 @@ export default function App() {
 
   if (session) {
     return (
-      <main>
-        <p className="eyebrow">Trimedixs · jouw HR-oplossing</p>
-        <h1>Welkom</h1>
-        <p>
-          Je bent ingelogd met het e-mailadres{' '}
-          <strong>{session.user?.email ?? 'onbekend e-mailadres'}</strong>.
-        </p>
+      <main className="dashboard">
+        <header className="dashboard-header">
+          <div>
+            <p className="eyebrow">Trimedixs · jouw HR-oplossing</p>
+            <h1>Welkom</h1>
+            <p className="welcome-email">
+              Je bent ingelogd met <strong>{session.user?.email ?? 'onbekend e-mailadres'}</strong>.
+            </p>
+          </div>
+          <button type="button" className="btn-secondary" onClick={handleLogout} disabled={isSubmitting}>
+            {isSubmitting ? 'Bezig met uitloggen...' : 'Uitloggen'}
+          </button>
+        </header>
 
         {errorMessage && (
           <p className="alert alert-error" role="alert">
@@ -164,11 +177,14 @@ export default function App() {
           </p>
         )}
 
-        <div className="actions">
-          <button type="button" className="btn-secondary" onClick={handleLogout} disabled={isSubmitting}>
-            {isSubmitting ? 'Bezig met uitloggen...' : 'Uitloggen'}
-          </button>
-        </div>
+        <section className="tiles-grid" aria-label="HR-onderdelen">
+          {DASHBOARD_TEGELS.map((tegel) => (
+            <article key={tegel.titel} className="tile">
+              <h2>{tegel.titel}</h2>
+              <p className="tile-status">{tegel.status}</p>
+            </article>
+          ))}
+        </section>
 
         <p className="footnote">Je bent aangemeld via Supabase. Er zijn nog geen personeelsgegevens geladen.</p>
       </main>
