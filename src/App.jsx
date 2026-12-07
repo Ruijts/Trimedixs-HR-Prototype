@@ -7,29 +7,21 @@ const DASHBOARD_TEGELS = [
     titel: 'Verlof',
     status: 'Volgt',
     omschrijving: 'Verlofaanvragen en verlofsaldo komen in een volgende stap.',
-    accent: 'accent-green',
-    span: 'bento-span-7',
   },
   {
     titel: 'Verzuim',
     status: 'Volgt',
     omschrijving: 'Ziek- en herstelmeldingen volgen in een volgende stap.',
-    accent: 'accent-turquoise',
-    span: 'bento-span-5',
   },
   {
     titel: 'Declaraties',
     status: 'Volgt',
     omschrijving: 'Onkosten indienen en bekijken komt later beschikbaar.',
-    accent: 'accent-teal',
-    span: 'bento-span-5',
   },
   {
     titel: "Collega's",
     status: 'Volgt',
     omschrijving: "Het overzicht van collega's wordt later gekoppeld.",
-    accent: 'accent-mint',
-    span: 'bento-span-7',
   },
 ];
 
@@ -228,7 +220,7 @@ export default function App() {
           {DASHBOARD_TEGELS.map((tegel) => (
             <article
               key={tegel.titel}
-              className={`bento-card bento-tile ${tegel.accent} ${tegel.span}`}
+              className="bento-card bento-tile bento-span-6"
               aria-disabled="true"
             >
               <div className="tile-head">

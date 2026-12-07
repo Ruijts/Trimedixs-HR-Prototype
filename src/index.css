@@ -203,12 +203,8 @@ h2 {
   grid-column: span 8;
 }
 
-.bento-span-7 {
-  grid-column: span 7;
-}
-
-.bento-span-5 {
-  grid-column: span 5;
+.bento-span-6 {
+  grid-column: span 6;
 }
 
 .bento-span-4 {
@@ -276,26 +272,14 @@ h2 {
 }
 
 .bento-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 7.5rem;
   cursor: default;
   user-select: none;
   border-top: .3rem solid var(--teal);
   background: #fafcfd;
-}
-
-.bento-tile.accent-green {
-  border-top-color: var(--green);
-}
-
-.bento-tile.accent-turquoise {
-  border-top-color: var(--turquoise);
-}
-
-.bento-tile.accent-teal {
-  border-top-color: var(--teal);
-}
-
-.bento-tile.accent-mint {
-  border-top-color: var(--mint);
 }
 
 .tile-head {
@@ -327,8 +311,7 @@ h2 {
 
 @media (max-width: 620px) {
   .bento-span-8,
-  .bento-span-7,
-  .bento-span-5,
+  .bento-span-6,
   .bento-span-4 {
     grid-column: span 12;
   }
