@@ -1,11 +1,36 @@
 import { useEffect, useState } from 'react';
 import { getSupabase } from './lib/supabase';
+import trimedixsLogo from './assets/trimedixs-logo.png';
 
 const DASHBOARD_TEGELS = [
-  { titel: 'Verlof', status: 'volgt' },
-  { titel: 'Verzuim', status: 'volgt' },
-  { titel: 'Declaraties', status: 'volgt' },
-  { titel: "Collega's", status: 'volgt' },
+  {
+    titel: 'Verlof',
+    status: 'Volgt',
+    omschrijving: 'Verlofaanvragen en verlofsaldo komen in een volgende stap.',
+    accent: 'accent-green',
+    span: 'bento-span-7',
+  },
+  {
+    titel: 'Verzuim',
+    status: 'Volgt',
+    omschrijving: 'Ziek- en herstelmeldingen volgen in een volgende stap.',
+    accent: 'accent-turquoise',
+    span: 'bento-span-5',
+  },
+  {
+    titel: 'Declaraties',
+    status: 'Volgt',
+    omschrijving: 'Onkosten indienen en bekijken komt later beschikbaar.',
+    accent: 'accent-teal',
+    span: 'bento-span-5',
+  },
+  {
+    titel: "Collega's",
+    status: 'Volgt',
+    omschrijving: "Het overzicht van collega's wordt later gekoppeld.",
+    accent: 'accent-mint',
+    span: 'bento-span-7',
+  },
 ];
 
 function vertaalAuthFout(error) {
@@ -131,8 +156,9 @@ export default function App() {
 
   if (isCheckingSession) {
     return (
-      <main>
-        <p className="eyebrow">Trimedixs · jouw HR-oplossing</p>
+      <main className="auth-card">
+        <img src={trimedixsLogo} alt="Trimedixs logo" className="brand-logo" />
+        <p className="eyebrow">Jouw HR-oplossing</p>
         <h1>Even geduld...</h1>
         <p>We controleren of je al bent ingelogd.</p>
       </main>
@@ -141,8 +167,9 @@ export default function App() {
 
   if (configError) {
     return (
-      <main>
-        <p className="eyebrow">Trimedixs · jouw HR-oplossing</p>
+      <main className="auth-card">
+        <img src={trimedixsLogo} alt="Trimedixs logo" className="brand-logo" />
+        <p className="eyebrow">Jouw HR-oplossing</p>
         <h1>Supabase is nog niet ingesteld</h1>
         <p className="alert alert-error" role="alert">
           {configError}
@@ -156,15 +183,14 @@ export default function App() {
   }
 
   if (session) {
+    const userEmail = session.user?.email ?? 'onbekend e-mailadres';
+
     return (
       <main className="dashboard">
-        <header className="dashboard-header">
-          <div>
-            <p className="eyebrow">Trimedixs · jouw HR-oplossing</p>
-            <h1>Welkom</h1>
-            <p className="welcome-email">
-              Je bent ingelogd met <strong>{session.user?.email ?? 'onbekend e-mailadres'}</strong>.
-            </p>
+        <header className="dashboard-topbar">
+          <div className="brand-block">
+            <img src={trimedixsLogo} alt="Trimedixs logo" className="brand-logo" />
+            <span className="brand-subtitle">HR-portaal</span>
           </div>
           <button type="button" className="btn-secondary" onClick={handleLogout} disabled={isSubmitting}>
             {isSubmitting ? 'Bezig met uitloggen...' : 'Uitloggen'}
@@ -177,11 +203,39 @@ export default function App() {
           </p>
         )}
 
-        <section className="tiles-grid" aria-label="HR-onderdelen">
+        <section className="bento-grid" aria-label="Dashboard">
+          <article className="bento-card bento-hero bento-span-8">
+            <p className="eyebrow">Welkom terug</p>
+            <h1>Welkom</h1>
+            <p className="welcome-email">
+              Je bent ingelogd als <strong>{userEmail}</strong>.
+            </p>
+            <p className="hero-note">
+              Dit is het startpunt van jouw HR-oplossing. De onderdelen hieronder bouwen we stap voor stap verder uit.
+            </p>
+          </article>
+
+          <article className="bento-card bento-status bento-span-4">
+            <span className="status-pill">
+              <span className="status-dot" aria-hidden="true" />
+              Aangemeld
+            </span>
+            <h2>Jouw account</h2>
+            <p className="status-email">{userEmail}</p>
+            <p className="status-hint">Gebruik de knop rechtsboven om weer uit te loggen.</p>
+          </article>
+
           {DASHBOARD_TEGELS.map((tegel) => (
-            <article key={tegel.titel} className="tile">
-              <h2>{tegel.titel}</h2>
-              <p className="tile-status">{tegel.status}</p>
+            <article
+              key={tegel.titel}
+              className={`bento-card bento-tile ${tegel.accent} ${tegel.span}`}
+              aria-disabled="true"
+            >
+              <div className="tile-head">
+                <h2>{tegel.titel}</h2>
+                <span className="tile-badge">{tegel.status}</span>
+              </div>
+              <p className="tile-description">{tegel.omschrijving}</p>
             </article>
           ))}
         </section>
@@ -192,8 +246,9 @@ export default function App() {
   }
 
   return (
-    <main>
-      <p className="eyebrow">Trimedixs · jouw HR-oplossing</p>
+    <main className="auth-card">
+      <img src={trimedixsLogo} alt="Trimedixs logo" className="brand-logo" />
+      <p className="eyebrow">Jouw HR-oplossing</p>
       <h1>Meld je aan</h1>
       <p>Log in met je e-mailadres en wachtwoord om de HR-oplossing te gebruiken.</p>
 
