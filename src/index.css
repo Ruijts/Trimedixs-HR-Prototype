@@ -185,30 +185,31 @@ h2 {
   font-weight: 700;
 }
 
-.bento-grid {
+.bento-stack {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
 
+.bento-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.bento-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .bento-card {
+  min-width: 0;
   padding: 1.35rem 1.45rem;
   border-radius: 1.1rem;
   background: #f7fbfa;
   border: 1px solid #dcebe8;
-}
-
-.bento-span-8 {
-  grid-column: span 8;
-}
-
-.bento-span-6 {
-  grid-column: span 6;
-}
-
-.bento-span-4 {
-  grid-column: span 4;
+  overflow-wrap: break-word;
 }
 
 .bento-hero {
@@ -284,9 +285,10 @@ h2 {
 
 .tile-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .75rem;
+  gap: .5rem .75rem;
   margin-bottom: .5rem;
 }
 
@@ -295,6 +297,7 @@ h2 {
 }
 
 .tile-badge {
+  flex-shrink: 0;
   padding: .18rem .65rem;
   border-radius: 999px;
   background: #e6f3f1;
@@ -309,10 +312,28 @@ h2 {
   font-size: .95rem;
 }
 
-@media (max-width: 620px) {
-  .bento-span-8,
-  .bento-span-6,
-  .bento-span-4 {
-    grid-column: span 12;
+@media (max-width: 760px) {
+  .bento-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem .75rem;
+  }
+
+  main {
+    margin: 1rem auto;
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .bento-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-topbar {
+    align-items: flex-start;
   }
 }

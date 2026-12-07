@@ -195,41 +195,45 @@ export default function App() {
           </p>
         )}
 
-        <section className="bento-grid" aria-label="Dashboard">
-          <article className="bento-card bento-hero bento-span-8">
-            <p className="eyebrow">Welkom terug</p>
-            <h1>Welkom</h1>
-            <p className="welcome-email">
-              Je bent ingelogd als <strong>{userEmail}</strong>.
-            </p>
-            <p className="hero-note">
-              Dit is het startpunt van jouw HR-oplossing. De onderdelen hieronder bouwen we stap voor stap verder uit.
-            </p>
-          </article>
-
-          <article className="bento-card bento-status bento-span-4">
-            <span className="status-pill">
-              <span className="status-dot" aria-hidden="true" />
-              Aangemeld
-            </span>
-            <h2>Jouw account</h2>
-            <p className="status-email">{userEmail}</p>
-            <p className="status-hint">Gebruik de knop rechtsboven om weer uit te loggen.</p>
-          </article>
-
-          {DASHBOARD_TEGELS.map((tegel) => (
-            <article
-              key={tegel.titel}
-              className="bento-card bento-tile bento-span-6"
-              aria-disabled="true"
-            >
-              <div className="tile-head">
-                <h2>{tegel.titel}</h2>
-                <span className="tile-badge">{tegel.status}</span>
-              </div>
-              <p className="tile-description">{tegel.omschrijving}</p>
+        <section className="bento-stack" aria-label="Dashboard">
+          <div className="bento-top">
+            <article className="bento-card bento-hero">
+              <p className="eyebrow">Welkom terug</p>
+              <h1>Welkom</h1>
+              <p className="welcome-email">
+                Je bent ingelogd als <strong>{userEmail}</strong>.
+              </p>
+              <p className="hero-note">
+                Dit is het startpunt van jouw HR-oplossing. De onderdelen hieronder bouwen we stap voor stap verder uit.
+              </p>
             </article>
-          ))}
+
+            <article className="bento-card bento-status">
+              <span className="status-pill">
+                <span className="status-dot" aria-hidden="true" />
+                Aangemeld
+              </span>
+              <h2>Jouw account</h2>
+              <p className="status-email">{userEmail}</p>
+              <p className="status-hint">Gebruik de knop rechtsboven om weer uit te loggen.</p>
+            </article>
+          </div>
+
+          <div className="bento-tiles" aria-label="HR-categorieën">
+            {DASHBOARD_TEGELS.map((tegel) => (
+              <article
+                key={tegel.titel}
+                className="bento-card bento-tile"
+                aria-disabled="true"
+              >
+                <div className="tile-head">
+                  <h2>{tegel.titel}</h2>
+                  <span className="tile-badge">{tegel.status}</span>
+                </div>
+                <p className="tile-description">{tegel.omschrijving}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <p className="footnote">Je bent aangemeld via Supabase. Er zijn nog geen personeelsgegevens geladen.</p>
